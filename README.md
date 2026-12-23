@@ -27,6 +27,12 @@ Fine-tuning **Qwen2.5-7B-Instruct** with **PyTorch + QLoRA (4-bit NF4)**, **cust
 
 ## Quickstart
 
+### 0. Launch Interactive Web UI (No GPU Required for Demo)
+```bash
+python -m src.ui.app --port 7860
+```
+Includes a **Live Extraction Playground**, **Before/After Eval Comparison Table**, and **DPO Failure-Pair Explorer**.
+
 ### 1. Install Dependencies
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
