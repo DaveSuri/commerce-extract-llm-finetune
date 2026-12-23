@@ -1,0 +1,30 @@
+model_id: "Qwen/Qwen2.5-7B-Instruct"
+attn_implementation: "sdpa"
+response_template: "<|im_start|>assistant\n"
+
+data:
+  train_file: "data/processed/train.jsonl"
+  val_file: "data/processed/val.jsonl"
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  output_dir: "outputs/qwen25-7b-sft-qlora"
+  epochs: 2
+  per_device_batch_size: 4
+  grad_accum_steps: 4
+  learning_rate: 2.0e-4
+  max_seq_len: 1024
+  report_to: ["wandb"]
+  run_name: "qwen25-7b-commerce-sft"

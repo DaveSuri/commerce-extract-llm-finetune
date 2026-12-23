@@ -1,0 +1,17 @@
+model_id: "Qwen/Qwen2.5-7B-Instruct"
+sft_adapter_dir: "outputs/qwen25-7b-sft-qlora"
+
+data:
+  dpo_file: "data/processed/dpo_pairs.jsonl"
+
+training:
+  output_dir: "outputs/qwen25-7b-dpo-qlora"
+  beta: 0.1
+  epochs: 1
+  per_device_batch_size: 2
+  grad_accum_steps: 8
+  learning_rate: 5.0e-6
+  max_seq_len: 1024
+  max_prompt_len: 512
+  report_to: ["wandb"]
+  run_name: "qwen25-7b-commerce-dpo"
